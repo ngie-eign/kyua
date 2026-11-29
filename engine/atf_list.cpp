@@ -26,8 +26,13 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+#include <charconv>
 #include <fstream>
+#include <optional>
+#include <regex>
 #include <string>
+#include <string_view>
+#include <system_error>
 #include <utility>
 
 #include "engine/atf_list.hpp"
@@ -156,6 +161,8 @@ engine::parse_atf_metadata(const model::properties_map& props)
     return mdbuilder.build();
 }
 
+constexpr int MAX_SUPPORTED_ATF_TP_VERSION = 2;
+
 /// Parses the ATF list of test cases from an open stream.
 ///
 /// \param input The stream to read from.
@@ -166,15 +173,41 @@ engine::parse_atf_metadata(const model::properties_map& props)
 model::test_cases_map
 engine::parse_atf_list(std::istream& input)
 {
+    std::smatch matches;
     std::string line;
 
     std::getline(input, line);
-    if (line != "Content-Type: application/X-atf-tp; version=\"1\"" ||
-        !input.good())
-        throw format_error(F("Invalid header for test case list; expecting "
-                             "Content-Type for application/X-atf-tp version 1, "
-                             "got '%s'") %
-                           line);
+    std::regex tp_re(
+        ".*Content-Type: application/X-atf-tp; version=\"([[:digit:]]+)\".*",
+        std::regex_constants::extended);
+
+    if (!std::regex_match(line, matches, tp_re) || !input.good())
+        throw format_error(
+            F("Invalid header for test case list; expecting "
+              "Content-Type for application/X-atf-tp; got '%s'") %
+            line);
+
+    // `to_int` snippet comes from:
+    // https://en.cppreference.com/cpp/utility/from_chars .
+    auto to_int = [](std::string_view s) -> std::optional<int> {
+        int value{};
+#if __cpp_lib_to_chars >= 202306L
+        if (std::from_chars(s.data(), s.data() + s.size(), value))
+#else
+        if (std::from_chars(s.data(), s.data() + s.size(), value).ec ==
+            std::errc{})
+#endif
+            return value;
+        else
+            return std::nullopt;
+    };
+
+    auto version = to_int(matches[1].str());
+    if (version == std::nullopt ||
+        (*version < 1 || *version > MAX_SUPPORTED_ATF_TP_VERSION)) {
+        throw format_error(F("Invalid/unsupported X-atf-tp version: %s") %
+                           matches[1]);
+    }
 
     std::getline(input, line);
     if (!line.empty() || !input.good())
