@@ -87,7 +87,7 @@ ATF_TEST_CASE_BODY(unknown_key_error__default_message)
     key.push_back("two");
 
     const config::unknown_key_error e(key);
-    ATF_REQUIRE(std::strcmp("Unknown configuration property '1.two'",
+    ATF_REQUIRE(std::strcmp("Unknown configuration property: '1.two'",
                             e.what()) == 0);
 }
 

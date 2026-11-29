@@ -32,7 +32,7 @@
 # Subsequent invocations of db-exec should just pick this new file up.
 create_empty_store() {
     cat >Kyuafile <<EOF
-syntax(2)
+syntax(3)
 EOF
     atf_check -s exit:0 -o ignore -e empty kyua test
 }

@@ -122,12 +122,12 @@ create_helpers(const atf::tests::tc* tc, const fs::path& source_root,
                           (build_root / "dir/program").c_str()) != -1);
 
     atf::utils::create_file((source_root / "Kyuafile").str(),
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "include('dir/Kyuafile')\n");
 
     atf::utils::create_file(
         (source_root / "dir/Kyuafile").str(),
-        "syntax(2)\n"
+        "syntax(3)\n"
         "atf_test_program{name='program', test_suite='suite-name'}\n");
 }
 

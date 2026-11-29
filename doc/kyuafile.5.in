@@ -76,7 +76,7 @@ Any new
 file should set
 .Fa version
 to
-.Sq 2 .
+.Sq 3 .
 .Ss Test suite definition
 If the
 .Nm
@@ -301,11 +301,21 @@ it can run.
 .Pp
 ATF:
 .Va require.files
+.It Va required_features
+Whitespace-separated list of OS features that the test requires to run.
+This requirement checking is platform-dependent.
+It is ignored on unsupported platforms.
+Supported platforms:
+.Fx .
+.Pp
+ATF:
+.Va require.features
+(appends to the list declared at the Kyuafile level instead of overwriting it)
 .It Va required_kmods
 Whitespace-separated list of kernel module names that the test requires to
 be loaded before it can run.
 This requirement checking is platform-dependent.
-It is ignored for a non-supported platform.
+It is ignored on unsupported platforms.
 Supported platforms:
 .Fx .
 .Pp
@@ -454,7 +464,7 @@ is the simplest you can define.
 It provides a test suite definition and registers a couple of different test
 programs using different interfaces:
 .Bd -literal -offset indent
-syntax(2)
+syntax(3)
 
 test_suite('first')
 
@@ -466,7 +476,7 @@ The following example is a bit more elaborate.
 It introduces some metadata properties to the test program definitions and
 recurses into a couple of subdirectories:
 .Bd -literal -offset indent
-syntax(2)
+syntax(3)
 
 test_suite('second')
 
@@ -490,7 +500,7 @@ have any characters that make the property name not be a valid Lua identifier.
 Dashes are just one example.
 To set such properties, do something like this:
 .Bd -literal -offset indent
-syntax(2)
+syntax(3)
 
 test_suite('FreeBSD')
 
@@ -503,7 +513,7 @@ with
 .Xr VNET 9
 support and the permission to create raw sockets:
 .Bd -literal -offset indent
-syntax(2)
+syntax(3)
 
 test_suite('FreeBSD')
 
@@ -555,7 +565,7 @@ And then we create an
 .Pa ~/everything/Kyuafile
 file to drive the execution of the integrated test suite:
 .Bd -literal -offset indent
-syntax(2)
+syntax(3)
 
 test_suite('test-all-the-things')
 

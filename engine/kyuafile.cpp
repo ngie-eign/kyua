@@ -60,7 +60,7 @@ using utils::optional;
 
 // History of Kyuafile file versions:
 //
-// 3 - DOES NOT YET EXIST.  Pending changes for when this is introduced:
+// 4 - DOES NOT YET EXIST.  Pending changes for when this is introduced:
 //
 //     * Revisit what to do about the test_suite definition.  Support for
 //       per-test program overrides is deprecated and should be removed.
@@ -68,9 +68,15 @@ using utils::optional;
 //       should instead be explicitly telling which configuration variables
 //       to "inject" into each test program.
 //
+// 3 - Officially added additional metadata types:
+//     - 'execenv'
+//     - 'required_features'
+//     - 'required_kmods'
+//     Files start with `syntax(3)`.
+//
 // 2 - Changed the syntax() call to take only a version number, instead of the
 //     word 'config' as the first argument and the version as the second one.
-//     Files now start with syntax(2) instead of syntax('kyuafile', 1).
+//     Files now start with `syntax(2)` instead of syntax('kyuafile', 1).
 //
 // 1 - Initial version.
 
@@ -286,8 +292,8 @@ public:
         if (_version)
             throw std::runtime_error("Can only call syntax() once");
 
-        if (version < 1 || version > 2)
-            throw std::runtime_error(F("Unsupported file version %s") %
+        if (version < 1 || version > 3)
+            throw std::runtime_error(F("Unsupported file version: %s") %
                                      version);
 
         _version = utils::make_optional(version);

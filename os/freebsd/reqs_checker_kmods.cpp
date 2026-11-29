@@ -40,8 +40,8 @@ freebsd::reqs_checker_kmods::exec(const model::metadata& md,
                                   const utils::fs::path&) const
 {
     std::string reason = "";
-    for (auto& kmod : md.required_kmods())
-        if (!::kld_isloaded((kmod).c_str()))
+    for (const auto& kmod : md.required_kmods())
+        if (!::kld_isloaded(kmod.c_str()))
             reason += " " + kmod;
     if (!reason.empty())
         reason = "Required kmods are not loaded:" + reason + ".";

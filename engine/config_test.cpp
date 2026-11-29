@@ -108,7 +108,7 @@ ATF_TEST_CASE_BODY(config__set__parallelism)
 ATF_TEST_CASE_WITHOUT_HEAD(config__load__defaults);
 ATF_TEST_CASE_BODY(config__load__defaults)
 {
-    atf::utils::create_file("config", "syntax(2)\n");
+    atf::utils::create_file("config", "syntax(3)\n");
 
     const config::tree user_config = engine::load_config(fs::path("config"));
     validate_defaults(user_config);
@@ -120,7 +120,7 @@ ATF_TEST_CASE_BODY(config__load__overrides)
     set_mock_users();
 
     atf::utils::create_file("config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "architecture = 'test-architecture'\n"
                             "parallelism = 16\n"
                             "platform = 'test-platform'\n"
@@ -159,7 +159,7 @@ ATF_TEST_CASE_BODY(config__load__bad_syntax__version)
 {
     atf::utils::create_file("config", "syntax(123)\n");
 
-    ATF_REQUIRE_THROW_RE(engine::load_error, "Unsupported config version 123",
+    ATF_REQUIRE_THROW_RE(engine::load_error, "Unknown syntax version: 123",
                          engine::load_config(fs::path("config")));
 }
 

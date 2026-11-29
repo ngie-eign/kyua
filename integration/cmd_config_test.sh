@@ -40,7 +40,7 @@ utils_test_case all
 all_body() {
     mkdir "${HOME}/.kyua"
     cat >"${HOME}/.kyua/kyua.conf" <<EOF
-syntax(2)
+syntax(3)
 architecture = "my-architecture"
 execenvs = "my-env1 my-env2"
 parallelism = 256
@@ -68,7 +68,7 @@ utils_test_case one__ok
 one__ok_body() {
     mkdir "${HOME}/.kyua"
     cat >"${HOME}/.kyua/kyua.conf" <<EOF
-syntax(2)
+syntax(3)
 test_suites.first.one = 1
 test_suites.first.two = 2
 EOF
@@ -86,7 +86,7 @@ utils_test_case one__fail
 one__fail_body() {
     mkdir "${HOME}/.kyua"
     cat >"${HOME}/.kyua/kyua.conf" <<EOF
-syntax(2)
+syntax(3)
 test_suites.first.one = 1
 test_suites.first.three = 3
 EOF
@@ -104,7 +104,7 @@ utils_test_case many__ok
 many__ok_body() {
     mkdir "${HOME}/.kyua"
     cat >"${HOME}/.kyua/kyua.conf" <<EOF
-syntax(2)
+syntax(3)
 architecture = "overriden"
 unknown_setting = "foo"
 test_suites.first.one = 1
@@ -130,7 +130,7 @@ utils_test_case many__fail
 many__fail_body() {
     mkdir "${HOME}/.kyua"
     cat >"${HOME}/.kyua/kyua.conf" <<EOF
-syntax(2)
+syntax(3)
 test_suites.first.one = 1
 test_suites.first.three = 3
 EOF
@@ -154,7 +154,7 @@ EOF
 utils_test_case config_flag__default_system
 config_flag__default_system_body() {
     cat >kyua.conf <<EOF
-syntax(2)
+syntax(3)
 test_suites.foo.var = "baz"
 EOF
 
@@ -170,7 +170,7 @@ EOF
 utils_test_case config_flag__default_home
 config_flag__default_home_body() {
     cat >kyua.conf <<EOF
-syntax(2)
+syntax(3)
 test_suites.foo.var = "bar"
 EOF
     export KYUA_CONFDIR="$(pwd)"
@@ -180,7 +180,7 @@ EOF
     # The previously-created "system-wide" file has to be ignored.
     mkdir .kyua
     cat >.kyua/kyua.conf <<EOF
-syntax(2)
+syntax(3)
 test_suites.foo.var = "baz"
 EOF
     atf_check -s exit:0 -o match:"test_suites.foo.var = baz" -e empty \
@@ -191,7 +191,7 @@ EOF
 utils_test_case config_flag__explicit__ok
 config_flag__explicit__ok_body() {
     cat >kyua.conf <<EOF
-syntax(2)
+syntax(3)
 test_suites.foo.var = "baz"
 EOF
 
@@ -208,7 +208,7 @@ EOF
 utils_test_case config_flag__explicit__disable
 config_flag__explicit__disable_body() {
     cat >kyua.conf <<EOF
-syntax(2)
+syntax(3)
 test_suites.foo.var = "baz"
 EOF
     mkdir .kyua
@@ -266,7 +266,7 @@ utils_test_case variable_flag__override_default_config
 variable_flag__override_default_config_body() {
     mkdir "${HOME}/.kyua"
     cat >"${HOME}/.kyua/kyua.conf" <<EOF
-syntax(2)
+syntax(3)
 test_suites.suite1.the_variable = "value1"
 test_suites.suite2.the_variable = "should not be used"
 EOF
@@ -294,7 +294,7 @@ EOF
 utils_test_case variable_flag__override_custom_config
 variable_flag__override_custom_config_body() {
     cat >config <<EOF
-syntax(2)
+syntax(3)
 test_suites.suite1.the_variable = "value1"
 test_suites.suite2.the_variable = "should not be used"
 EOF

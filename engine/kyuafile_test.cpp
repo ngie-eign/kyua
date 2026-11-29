@@ -36,6 +36,7 @@ extern "C" {
 
 #include "engine/atf.hpp"
 #include "engine/exceptions.hpp"
+#include "engine/googletest.hpp"
 #include "engine/plain.hpp"
 #include "engine/scheduler.hpp"
 #include "engine/tap.hpp"
@@ -60,7 +61,7 @@ ATF_TEST_CASE_BODY(kyuafile__load__empty)
 {
     scheduler::scheduler_handle handle = scheduler::setup();
 
-    atf::utils::create_file("config", "syntax(2)\n");
+    atf::utils::create_file("config", "syntax(3)\n");
 
     const engine::kyuafile suite = engine::kyuafile::load(fs::path("config"),
                                                           none, config::tree(),
@@ -79,18 +80,19 @@ ATF_TEST_CASE_BODY(kyuafile__load__real_interfaces)
 
     atf::utils::create_file(
         "config",
-        "syntax(2)\n"
-        "test_suite('one-suite')\n"
+        "syntax(3)\n"
+        "test_suite('main-suite')\n"
         "atf_test_program{name='1st'}\n"
-        "atf_test_program{name='2nd', test_suite='first'}\n"
-        "plain_test_program{name='3rd'}\n"
-        "tap_test_program{name='4th', test_suite='second'}\n"
+        "atf_test_program{name='2nd', test_suite='first-suite'}\n"
+        "googletest_test_program{name='3rd', test_suite='second-suite'}\n"
+        "plain_test_program{name='4th'}\n"
+        "tap_test_program{name='5th', test_suite='third-suite'}\n"
         "include('dir/config')\n");
 
     fs::mkdir(fs::path("dir"), 0755);
     atf::utils::create_file(
         "dir/config",
-        "syntax(2)\n"
+        "syntax(3)\n"
         "atf_test_program{name='1st', test_suite='other-suite'}\n"
         "include('subdir/config')\n");
 
@@ -98,47 +100,62 @@ ATF_TEST_CASE_BODY(kyuafile__load__real_interfaces)
     atf::utils::create_file(
         "dir/subdir/config",
         "syntax(2)\n"
-        "atf_test_program{name='5th', test_suite='last-suite'}\n");
+        "atf_test_program{name='6th', test_suite='last-suite'}\n");
 
     atf::utils::create_file("1st", "");
     atf::utils::create_file("2nd", "");
     atf::utils::create_file("3rd", "");
     atf::utils::create_file("4th", "");
+    atf::utils::create_file("5th", "");
     atf::utils::create_file("dir/1st", "");
-    atf::utils::create_file("dir/subdir/5th", "");
+    atf::utils::create_file("dir/subdir/6th", "");
 
     const engine::kyuafile suite = engine::kyuafile::load(fs::path("config"),
                                                           none, config::tree(),
                                                           handle);
     ATF_REQUIRE_EQ(fs::path("."), suite.source_root());
     ATF_REQUIRE_EQ(fs::path("."), suite.build_root());
-    ATF_REQUIRE_EQ(6, suite.test_programs().size());
 
-    ATF_REQUIRE_EQ("atf", suite.test_programs()[0]->interface_name());
-    ATF_REQUIRE_EQ(fs::path("1st"), suite.test_programs()[0]->relative_path());
-    ATF_REQUIRE_EQ("one-suite", suite.test_programs()[0]->test_suite_name());
+    size_t i = 0;
 
-    ATF_REQUIRE_EQ("atf", suite.test_programs()[1]->interface_name());
-    ATF_REQUIRE_EQ(fs::path("2nd"), suite.test_programs()[1]->relative_path());
-    ATF_REQUIRE_EQ("first", suite.test_programs()[1]->test_suite_name());
+    ATF_REQUIRE_EQ("atf", suite.test_programs()[i]->interface_name());
+    ATF_REQUIRE_EQ(fs::path("1st"), suite.test_programs()[i]->relative_path());
+    ATF_REQUIRE_EQ("main-suite", suite.test_programs()[i]->test_suite_name());
+    i++;
 
-    ATF_REQUIRE_EQ("plain", suite.test_programs()[2]->interface_name());
-    ATF_REQUIRE_EQ(fs::path("3rd"), suite.test_programs()[2]->relative_path());
-    ATF_REQUIRE_EQ("one-suite", suite.test_programs()[2]->test_suite_name());
+    ATF_REQUIRE_EQ("atf", suite.test_programs()[i]->interface_name());
+    ATF_REQUIRE_EQ(fs::path("2nd"), suite.test_programs()[i]->relative_path());
+    ATF_REQUIRE_EQ("first-suite", suite.test_programs()[i]->test_suite_name());
+    i++;
 
-    ATF_REQUIRE_EQ("tap", suite.test_programs()[3]->interface_name());
-    ATF_REQUIRE_EQ(fs::path("4th"), suite.test_programs()[3]->relative_path());
-    ATF_REQUIRE_EQ("second", suite.test_programs()[3]->test_suite_name());
+    ATF_REQUIRE_EQ("googletest", suite.test_programs()[i]->interface_name());
+    ATF_REQUIRE_EQ(fs::path("3rd"), suite.test_programs()[i]->relative_path());
+    ATF_REQUIRE_EQ("second-suite", suite.test_programs()[i]->test_suite_name());
+    i++;
 
-    ATF_REQUIRE_EQ("atf", suite.test_programs()[4]->interface_name());
+    ATF_REQUIRE_EQ("plain", suite.test_programs()[i]->interface_name());
+    ATF_REQUIRE_EQ(fs::path("4th"), suite.test_programs()[i]->relative_path());
+    ATF_REQUIRE_EQ("main-suite", suite.test_programs()[i]->test_suite_name());
+    i++;
+
+    ATF_REQUIRE_EQ("tap", suite.test_programs()[i]->interface_name());
+    ATF_REQUIRE_EQ(fs::path("5th"), suite.test_programs()[i]->relative_path());
+    ATF_REQUIRE_EQ("third-suite", suite.test_programs()[i]->test_suite_name());
+    i++;
+
+    ATF_REQUIRE_EQ("atf", suite.test_programs()[i]->interface_name());
     ATF_REQUIRE_EQ(fs::path("dir/1st"),
-                   suite.test_programs()[4]->relative_path());
-    ATF_REQUIRE_EQ("other-suite", suite.test_programs()[4]->test_suite_name());
+                   suite.test_programs()[i]->relative_path());
+    ATF_REQUIRE_EQ("other-suite", suite.test_programs()[i]->test_suite_name());
+    i++;
 
-    ATF_REQUIRE_EQ("atf", suite.test_programs()[5]->interface_name());
-    ATF_REQUIRE_EQ(fs::path("dir/subdir/5th"),
-                   suite.test_programs()[5]->relative_path());
-    ATF_REQUIRE_EQ("last-suite", suite.test_programs()[5]->test_suite_name());
+    ATF_REQUIRE_EQ("atf", suite.test_programs()[i]->interface_name());
+    ATF_REQUIRE_EQ(fs::path("dir/subdir/6th"),
+                   suite.test_programs()[i]->relative_path());
+    ATF_REQUIRE_EQ("last-suite", suite.test_programs()[i]->test_suite_name());
+    i++;
+
+    ATF_REQUIRE_EQ(i, suite.test_programs().size());
 
     handle.cleanup();
 }
@@ -155,7 +172,7 @@ ATF_TEST_CASE_BODY(kyuafile__load__mock_interfaces)
     scheduler::register_interface("names", mock_interface);
 
     atf::utils::create_file("config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "test_suite('one-suite')\n"
                             "some_test_program{name='1st'}\n"
                             "random_test_program{name='2nd'}\n"
@@ -191,7 +208,7 @@ ATF_TEST_CASE_BODY(kyuafile__load__metadata)
 
     atf::utils::create_file(
         "config",
-        "syntax(2)\n"
+        "syntax(3)\n"
         "atf_test_program{name='1st', test_suite='first',"
         " allowed_architectures='amd64 i386', timeout=15}\n"
         "plain_test_program{name='2nd', test_suite='second',"
@@ -236,12 +253,12 @@ ATF_TEST_CASE_BODY(kyuafile__load__current_directory)
     scheduler::scheduler_handle handle = scheduler::setup();
 
     atf::utils::create_file("config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "atf_test_program{name='one', test_suite='first'}\n"
                             "include('config2')\n");
 
     atf::utils::create_file("config2",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "test_suite('second')\n"
                             "atf_test_program{name='two'}\n");
 
@@ -269,14 +286,14 @@ ATF_TEST_CASE_BODY(kyuafile__load__other_directory)
 
     fs::mkdir(fs::path("root"), 0755);
     atf::utils::create_file("root/config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "test_suite('abc')\n"
                             "atf_test_program{name='one'}\n"
                             "include('dir/config')\n");
 
     fs::mkdir(fs::path("root/dir"), 0755);
     atf::utils::create_file("root/dir/config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "test_suite('foo')\n"
                             "atf_test_program{name='two', test_suite='def'}\n"
                             "atf_test_program{name='three'}\n");
@@ -309,14 +326,14 @@ ATF_TEST_CASE_BODY(kyuafile__load__build_directory)
 
     fs::mkdir(fs::path("srcdir"), 0755);
     atf::utils::create_file("srcdir/config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "test_suite('abc')\n"
                             "atf_test_program{name='one'}\n"
                             "include('dir/config')\n");
 
     fs::mkdir(fs::path("srcdir/dir"), 0755);
     atf::utils::create_file("srcdir/dir/config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "test_suite('foo')\n"
                             "atf_test_program{name='two', test_suite='def'}\n"
                             "atf_test_program{name='three'}\n");
@@ -358,7 +375,7 @@ ATF_TEST_CASE_BODY(kyuafile__load__absolute_paths_are_stable)
 
     atf::utils::create_file(
         "config",
-        "syntax(2)\n"
+        "syntax(3)\n"
         "atf_test_program{name='one', test_suite='first'}\n");
     atf::utils::create_file("one", "");
 
@@ -390,7 +407,7 @@ ATF_TEST_CASE_BODY(kyuafile__load__fs_calls_are_relative)
 
     atf::utils::create_file(
         "Kyuafile",
-        "syntax(2)\n"
+        "syntax(3)\n"
         "if fs.exists('one') then\n"
         "    plain_test_program{name='one', test_suite='first'}\n"
         "end\n"
@@ -402,7 +419,7 @@ ATF_TEST_CASE_BODY(kyuafile__load__fs_calls_are_relative)
     fs::mkdir(fs::path("dir"), 0755);
     atf::utils::create_file(
         "dir/Kyuafile",
-        "syntax(2)\n"
+        "syntax(3)\n"
         "if fs.exists('one') then\n"
         "    plain_test_program{name='one', test_suite='first'}\n"
         "end\n"
@@ -442,7 +459,7 @@ ATF_TEST_CASE_WITHOUT_HEAD(kyuafile__load__test_program_not_basename);
 ATF_TEST_CASE_BODY(kyuafile__load__test_program_not_basename)
 {
     atf::utils::create_file("config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "test_suite('abc')\n"
                             "atf_test_program{name='one'}\n"
                             "atf_test_program{name='./ls'}\n");
@@ -477,29 +494,59 @@ ATF_TEST_CASE_BODY(kyuafile__load__syntax__deprecated_format)
     do_load_error_test("config", "only takes one argument");
 }
 
+ATF_TEST_CASE_WITHOUT_HEAD(kyuafile__load__syntax__version2);
+ATF_TEST_CASE_BODY(kyuafile__load__syntax__version2)
+{
+    scheduler::scheduler_handle handle = scheduler::setup();
+
+    fs::mkdir(fs::path("srcdir"), 0755);
+    atf::utils::create_file("srcdir/config",
+                            "test_suite('abc')\n"
+                            "syntax(2)\n"
+                            "atf_test_program{name='one'}\n");
+
+    fs::mkdir(fs::path("builddir"), 0755);
+    atf::utils::create_file("builddir/one", "");
+
+    const engine::kyuafile suite = engine::kyuafile::load(
+        fs::path("srcdir/config"), utils::make_optional(fs::path("builddir")),
+        config::tree(), handle);
+
+    ATF_REQUIRE_EQ(fs::path("srcdir"), suite.source_root());
+    ATF_REQUIRE_EQ(fs::path("builddir"), suite.build_root());
+    ATF_REQUIRE_EQ(1, suite.test_programs().size());
+    ATF_REQUIRE_EQ(fs::path("builddir/one").to_absolute(),
+                   suite.test_programs()[0]->absolute_path());
+    ATF_REQUIRE_EQ(fs::path("one"), suite.test_programs()[0]->relative_path());
+
+    handle.cleanup();
+}
+
 ATF_TEST_CASE_WITHOUT_HEAD(kyuafile__load__syntax__twice);
 ATF_TEST_CASE_BODY(kyuafile__load__syntax__twice)
 {
     atf::utils::create_file("config",
-                            "syntax(2)\n"
-                            "syntax(2)\n");
+                            "syntax(3)\n"
+                            "syntax(3)\n");
 
     do_load_error_test("config", "Can only call syntax.* once");
 }
 
-ATF_TEST_CASE_WITHOUT_HEAD(kyuafile__load__syntax__bad_version);
-ATF_TEST_CASE_BODY(kyuafile__load__syntax__bad_version)
+ATF_TEST_CASE_WITHOUT_HEAD(kyuafile__load__syntax__bad_versions);
+ATF_TEST_CASE_BODY(kyuafile__load__syntax__bad_versions)
 {
-    atf::utils::create_file("config", "syntax(12)\n");
+    atf::utils::create_file("config", "syntax(0)\n");
+    atf::utils::create_file("config2", "syntax(1000000)\n");
 
-    do_load_error_test("config", "Unsupported file version 12");
+    do_load_error_test("config", "Unsupported file version: 0");
+    do_load_error_test("config2", "Unsupported file version: 1000000");
 }
 
 ATF_TEST_CASE_WITHOUT_HEAD(kyuafile__load__test_suite__missing);
 ATF_TEST_CASE_BODY(kyuafile__load__test_suite__missing)
 {
     atf::utils::create_file("config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "plain_test_program{name='one'}");
 
     atf::utils::create_file("one", "");
@@ -511,7 +558,7 @@ ATF_TEST_CASE_WITHOUT_HEAD(kyuafile__load__test_suite__twice);
 ATF_TEST_CASE_BODY(kyuafile__load__test_suite__twice)
 {
     atf::utils::create_file("config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "test_suite('foo')\n"
                             "test_suite('bar')\n");
 
@@ -529,7 +576,7 @@ ATF_TEST_CASE_BODY(kyuafile__load__missing_test_program)
 {
     atf::utils::create_file(
         "config",
-        "syntax(2)\n"
+        "syntax(3)\n"
         "atf_test_program{name='one', test_suite='first'}\n"
         "atf_test_program{name='two', test_suite='first'}\n");
 
@@ -543,6 +590,9 @@ ATF_INIT_TEST_CASES(tcs)
     scheduler::register_interface(
         "atf",
         std::shared_ptr<scheduler::interface>(new engine::atf_interface()));
+    scheduler::register_interface("googletest",
+                                  std::shared_ptr<scheduler::interface>(
+                                      new engine::googletest_interface()));
     scheduler::register_interface(
         "plain",
         std::shared_ptr<scheduler::interface>(new engine::plain_interface()));
@@ -563,8 +613,9 @@ ATF_INIT_TEST_CASES(tcs)
     ATF_ADD_TEST_CASE(tcs, kyuafile__load__lua_error);
     ATF_ADD_TEST_CASE(tcs, kyuafile__load__syntax__not_called);
     ATF_ADD_TEST_CASE(tcs, kyuafile__load__syntax__deprecated_format);
+    ATF_ADD_TEST_CASE(tcs, kyuafile__load__syntax__version2);
     ATF_ADD_TEST_CASE(tcs, kyuafile__load__syntax__twice);
-    ATF_ADD_TEST_CASE(tcs, kyuafile__load__syntax__bad_version);
+    ATF_ADD_TEST_CASE(tcs, kyuafile__load__syntax__bad_versions);
     ATF_ADD_TEST_CASE(tcs, kyuafile__load__test_suite__missing);
     ATF_ADD_TEST_CASE(tcs, kyuafile__load__test_suite__twice);
     ATF_ADD_TEST_CASE(tcs, kyuafile__load__missing_file);

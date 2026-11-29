@@ -39,7 +39,7 @@ run_tests() {
     local dbfile_name="${1}"; shift
 
     cat >Kyuafile <<EOF
-syntax(2)
+syntax(3)
 test_suite("integration")
 atf_test_program{name="simple_all_pass"}
 EOF
@@ -103,6 +103,7 @@ has_cleanup = false
 is_exclusive = false
 required_configs is empty
 required_disk_space = 0
+required_features is empty
 required_files is empty
 required_kmods is empty
 required_memory = 0
@@ -144,6 +145,7 @@ has_cleanup = false
 is_exclusive = false
 required_configs is empty
 required_disk_space = 0
+required_features is empty
 required_files is empty
 required_kmods is empty
 required_memory = 0
@@ -223,6 +225,7 @@ has_cleanup = false
 is_exclusive = false
 required_configs is empty
 required_disk_space = 0
+required_features is empty
 required_files is empty
 required_kmods is empty
 required_memory = 0
@@ -264,6 +267,7 @@ has_cleanup = false
 is_exclusive = false
 required_configs is empty
 required_disk_space = 0
+required_features is empty
 required_files is empty
 required_kmods is empty
 required_memory = 0

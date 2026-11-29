@@ -108,7 +108,7 @@ config::syntax_error::~syntax_error(void) throw()
 ///     placedholder, which will be replaced by the key itself.
 config::unknown_key_error::unknown_key_error(const detail::tree_key& key,
                                              const std::string& format) :
-    error(F(format.empty() ? "Unknown configuration property '%s'" : format) %
+    error(F(format.empty() ? "Unknown configuration property: '%s'" : format) %
           detail::flatten_key(key))
 {
 }

@@ -49,14 +49,18 @@ class mock_parser : public config::parser {
     ///     configuration file.
     void setup(config::tree& tree, const int syntax_version)
     {
-        if (syntax_version == 1) {
+        switch (syntax_version) {
+        case 1:
             // Do nothing on config_tree.
-        } else if (syntax_version == 2) {
+            break;
+        case 2:
+        case 3:
             tree.define<config::string_node>("top_string");
             tree.define<config::int_node>("inner.int");
             tree.define_dynamic("inner.dynamic");
-        } else {
-            throw std::runtime_error(F("Unknown syntax version %s") %
+            break;
+        default:
+            throw std::runtime_error(F("Unknown syntax version: %s") %
                                      syntax_version);
         }
     }
@@ -76,7 +80,7 @@ ATF_TEST_CASE_WITHOUT_HEAD(no_keys__ok);
 ATF_TEST_CASE_BODY(no_keys__ok)
 {
     atf::utils::create_file("output.lua",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "local foo = 'value'\n");
 
     config::tree tree;
@@ -89,7 +93,7 @@ ATF_TEST_CASE_WITHOUT_HEAD(no_keys__unknown_key);
 ATF_TEST_CASE_BODY(no_keys__unknown_key)
 {
     atf::utils::create_file("output.lua",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "foo = 'value'\n");
 
     config::tree tree;
@@ -101,7 +105,7 @@ ATF_TEST_CASE_WITHOUT_HEAD(some_keys__ok);
 ATF_TEST_CASE_BODY(some_keys__ok)
 {
     atf::utils::create_file("output.lua",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "top_string = 'foo'\n"
                             "inner.int = 12345\n"
                             "inner.dynamic.foo = 78\n"
@@ -120,7 +124,7 @@ ATF_TEST_CASE_WITHOUT_HEAD(some_keys__not_strict);
 ATF_TEST_CASE_BODY(some_keys__not_strict)
 {
     atf::utils::create_file("output.lua",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "top_string = 'foo'\n"
                             "unknown_string = 'bar'\n"
                             "top_string = 'baz'\n");
@@ -135,19 +139,19 @@ ATF_TEST_CASE_WITHOUT_HEAD(some_keys__unknown_key);
 ATF_TEST_CASE_BODY(some_keys__unknown_key)
 {
     atf::utils::create_file("output.lua",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "top_string2 = 'foo'\n");
     config::tree tree1;
     ATF_REQUIRE_THROW_RE(config::syntax_error,
-                         "Unknown configuration property 'top_string2'",
+                         "Unknown configuration property: 'top_string2'",
                          mock_parser(tree1).parse(fs::path("output.lua")));
 
     atf::utils::create_file("output.lua",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "inner.int2 = 12345\n");
     config::tree tree2;
     ATF_REQUIRE_THROW_RE(config::syntax_error,
-                         "Unknown configuration property 'inner.int2'",
+                         "Unknown configuration property: 'inner.int2'",
                          mock_parser(tree2).parse(fs::path("output.lua")));
 }
 
@@ -157,7 +161,7 @@ ATF_TEST_CASE_BODY(invalid_syntax)
     config::tree tree;
 
     atf::utils::create_file("output.lua", "syntax(56)\n");
-    ATF_REQUIRE_THROW_RE(config::syntax_error, "Unknown syntax version 56",
+    ATF_REQUIRE_THROW_RE(config::syntax_error, "Unknown syntax version: 56",
                          mock_parser(tree).parse(fs::path("output.lua")));
 }
 
@@ -198,9 +202,9 @@ ATF_TEST_CASE_BODY(syntax_called_more_than_once)
     tree.define<config::int_node>("var");
 
     atf::utils::create_file("output.lua",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "var = 3\n"
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "var = 5\n");
     ATF_REQUIRE_THROW_RE(config::syntax_error,
                          "syntax\\(\\) can only be called once",

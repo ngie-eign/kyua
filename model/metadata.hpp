@@ -72,6 +72,7 @@ public:
     bool is_exclusive(void) const;
     const strings_set& required_configs(void) const;
     const utils::units::bytes& required_disk_space(void) const;
+    const strings_set& required_features(void) const;
     const paths_set& required_files(void) const;
     const strings_set& required_kmods(void) const;
     const utils::units::bytes& required_memory(void) const;
@@ -116,6 +117,7 @@ public:
     metadata_builder& set_is_exclusive(const bool);
     metadata_builder& set_required_configs(const strings_set&);
     metadata_builder& set_required_disk_space(const utils::units::bytes&);
+    metadata_builder& set_required_features(const strings_set&);
     metadata_builder& set_required_files(const paths_set&);
     metadata_builder& set_required_kmods(const strings_set&);
     metadata_builder& set_required_memory(const utils::units::bytes&);

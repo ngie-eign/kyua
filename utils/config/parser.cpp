@@ -43,9 +43,12 @@ namespace config = utils::config;
 
 // History of configuration file versions:
 //
+// 3 - Officially added additional metadata types: 'required_features' and
+//     'required_kmods'.
+//
 // 2 - Changed the syntax() call to take only a version number, instead of the
 //     word 'config' as the first argument and the version as the second one.
-//     Files now start with syntax(2) instead of syntax('config', 1).
+//     Files now start with syntax(3) instead of syntax('config', 1).
 //
 // 1 - Initial version.
 
@@ -106,18 +109,26 @@ lua_syntax(lutok::state& state)
         throw config::value_error("Last argument to syntax must be a number");
     const int syntax_version = state.to_integer(-1);
 
-    if (syntax_version == 1) {
+    switch (syntax_version) {
+    case 1:
         if (state.get_top() != 2)
             throw config::value_error("Version 1 files need two arguments to "
                                       "syntax()");
         if (!state.is_string(-2) || state.to_string(-2) != "config")
             throw config::value_error("First argument to syntax must be "
                                       "'config' for version 1 files");
-    } else {
+        break;
+    case 3:
+        // FALLTHROUGH
+    case 2:
         if (state.get_top() != 1)
             throw config::value_error("syntax() only takes one argument");
+        break;
+    default:
+        throw config::value_error("Unknown syntax version: " +
+                                  std::to_string(syntax_version));
+        break;
     }
-
     state.get_global("_config_parser");
     config::parser::impl* impl = *state.to_userdata<config::parser::impl*>(-1);
     state.pop(1);

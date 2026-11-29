@@ -58,7 +58,7 @@ create_mock_config(const char* name, const char* cookie)
 {
     if (cookie != NULL) {
         atf::utils::create_file(name,
-                                F("syntax(2)\n"
+                                F("syntax(3)\n"
                                   "test_suites.suite.magic_value = '%s'\n") %
                                     cookie);
     } else {
@@ -276,7 +276,7 @@ ATF_TEST_CASE_WITHOUT_HEAD(load_config__overrides__yes);
 ATF_TEST_CASE_BODY(load_config__overrides__yes)
 {
     atf::utils::create_file("config",
-                            "syntax(2)\n"
+                            "syntax(3)\n"
                             "architecture = 'do not see me'\n"
                             "platform = 'see me'\n");
 

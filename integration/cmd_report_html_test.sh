@@ -39,7 +39,7 @@ run_tests() {
     local dbfile_name="${1}"; shift
 
     cat >Kyuafile <<EOF
-syntax(2)
+syntax(3)
 test_suite("integration")
 atf_test_program{name="simple_all_pass"}
 atf_test_program{name="simple_some_fail"}

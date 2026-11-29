@@ -128,7 +128,7 @@ shows a simple configuration file that overrides a bunch of the built-in
 .Xr kyua 1
 configuration variables:
 .Bd -literal -offset indent
-syntax(2)
+syntax(3)
 
 architecture = 'x86_64'
 platform = 'amd64'
@@ -137,7 +137,7 @@ platform = 'amd64'
 The following is a more complex example that introduces the definition of
 per-test suite configuration variables:
 .Bd -literal -offset indent
-syntax(2)
+syntax(3)
 
 -- Assign built-in variables.
 unprivileged_user = '_tests'

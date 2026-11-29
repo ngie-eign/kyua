@@ -36,7 +36,7 @@ trap 'rm -f "${kyua_conf}"' EXIT INT TERM
 sudo=
 
 cat >"${kyua_conf}" <<EOF
-syntax(2)
+syntax(3)
 
 -- We do not know how many CPUs the test machine has.  However, parallelizing
 -- the execution of our tests to _any_ degree speeds up the time it takes to
