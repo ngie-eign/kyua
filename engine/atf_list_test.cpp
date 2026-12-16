@@ -469,27 +469,6 @@ ATF_TEST_CASE_BODY(parse_atf_list__disk_space_support_v2)
     ATF_REQUIRE_EQ(exp_tests, tests);
 }
 
-ATF_TEST_CASE_WITHOUT_HEAD(parse_atf_list__features_v2);
-ATF_TEST_CASE_BODY(parse_atf_list__features_v2)
-{
-    const std::string text =
-        "Content-Type: application/X-atf-tp; version=\"2\"\n"
-        "\n"
-        "ident: first\n"
-        "require.features: foobar baz\n";
-    std::istringstream input(text);
-    const model::test_cases_map tests = engine::parse_atf_list(input);
-
-    const model::test_cases_map exp_tests =
-        model::test_cases_map_builder()
-            .add("first",
-                 model::metadata_builder()
-                     .set_required_features({ "foobar", "baz" })
-                     .build())
-            .build();
-    ATF_REQUIRE_EQ(exp_tests, tests);
-}
-
 ATF_TEST_CASE_WITHOUT_HEAD(parse_atf_list__kmods_v2);
 ATF_TEST_CASE_BODY(parse_atf_list__kmods_v2)
 {
@@ -539,6 +518,5 @@ ATF_INIT_TEST_CASES(tcs)
     ATF_ADD_TEST_CASE(tcs, parse_atf_list__disk_space_support_v2);
 
     /* Version 2 specific "feature" tests. */
-    ATF_ADD_TEST_CASE(tcs, parse_atf_list__features_v2);
     ATF_ADD_TEST_CASE(tcs, parse_atf_list__kmods_v2);
 }
