@@ -143,11 +143,9 @@ load_required_config(const cmdline::parsed_cmdline& cmdline)
             cmdline.get_multi_option<cmdline::property_option>(
                 cli::variable_option.long_name());
 
-        for (std::vector<override_pair>::const_iterator iter =
-                 overrides.begin();
-             iter != overrides.end(); iter++) {
+        for (const auto& [name, value] : overrides) {
             try {
-                user_config.set_string((*iter).first, (*iter).second);
+                user_config.set_string(name, value);
             } catch (const config::error& e) {
                 // TODO(jmmv): Raising this type from here is obviously the
                 // wrong thing to do.

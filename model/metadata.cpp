@@ -206,12 +206,10 @@ class paths_set_node : public config::base_set_node<fs::path> {
     /// \throw config::value_error If the value is not valid.
     void validate(const value_type& paths) const
     {
-        for (value_type::const_iterator iter = paths.begin();
-             iter != paths.end(); ++iter) {
-            const fs::path& path = *iter;
+        for (const auto& path : paths) {
             if (!path.is_absolute() && path.ncomponents() > 1)
                 throw config::value_error(F("Relative path '%s' not allowed") %
-                                          *iter);
+                                          path);
         }
     }
 };
@@ -653,14 +651,14 @@ model::operator<<(std::ostream& output, const metadata& object)
 {
     output << "metadata{";
 
+    // TODO: use `std::copy` with a lambda here instead:
+    // https://stackoverflow.com/a/5689061/10915999 .
     bool first = true;
     const model::properties_map props = object.to_properties();
-    for (model::properties_map::const_iterator iter = props.begin();
-         iter != props.end(); ++iter) {
+    for (const auto& [name, value] : props) {
         if (!first)
             output << ", ";
-        output << F("%s=%s") % (*iter).first %
-                text::quote((*iter).second, '\'');
+        output << F("%s=%s") % name % text::quote(value, '\'');
         first = false;
     }
 
@@ -868,10 +866,8 @@ model::metadata_builder::set_allowed_platforms(const model::strings_set& ps)
 model::metadata_builder&
 model::metadata_builder::set_custom(const model::properties_map& props)
 {
-    for (model::properties_map::const_iterator iter = props.begin();
-         iter != props.end(); ++iter)
-        _pimpl->props.set_string(F("custom.%s") % (*iter).first,
-                                 (*iter).second);
+    for (const auto& [name, value] : props)
+        _pimpl->props.set_string(F("custom.%s") % name, value);
     return *this;
 }
 

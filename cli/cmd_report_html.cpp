@@ -129,10 +129,9 @@ add_map(text::templates_def& templates, const config::properties_map& props,
     templates.add_vector(key_vector);
     templates.add_vector(value_vector);
 
-    for (config::properties_map::const_iterator iter = props.begin();
-         iter != props.end(); ++iter) {
-        templates.add_to_vector(key_vector, (*iter).first);
-        templates.add_to_vector(value_vector, (*iter).second);
+    for (const auto& [key, value] : props) {
+        templates.add_to_vector(key_vector, key);
+        templates.add_to_vector(value_vector, value);
     }
 }
 

@@ -90,9 +90,8 @@ engine::atf_interface::exec_list(const model::test_program& test_program,
     utils::setenv("__RUNNING_INSIDE_ATF_RUN", "internal-yes-value");
 
     process::args_vector args;
-    for (config::properties_map::const_iterator iter = vars.begin();
-         iter != vars.end(); ++iter) {
-        args.push_back(F("-v%s=%s") % (*iter).first % (*iter).second);
+    for (const auto& [name, value] : vars) {
+        args.push_back(F("-v%s=%s") % name % value);
     }
 
     args.push_back("-l");
@@ -178,9 +177,8 @@ engine::atf_interface::exec_test(const model::test_program& test_program,
     utils::setenv("__RUNNING_INSIDE_ATF_RUN", "internal-yes-value");
 
     process::args_vector args;
-    for (config::properties_map::const_iterator iter = vars.begin();
-         iter != vars.end(); ++iter) {
-        args.push_back(F("-v%s=%s") % (*iter).first % (*iter).second);
+    for (const auto& [name, value] : vars) {
+        args.push_back(F("-v%s=%s") % name % value);
     }
 
     args.push_back(F("-r%s") % (control_directory / result_name));
@@ -210,9 +208,8 @@ engine::atf_interface::exec_cleanup(
     utils::setenv("__RUNNING_INSIDE_ATF_RUN", "internal-yes-value");
 
     process::args_vector args;
-    for (config::properties_map::const_iterator iter = vars.begin();
-         iter != vars.end(); ++iter) {
-        args.push_back(F("-v%s=%s") % (*iter).first % (*iter).second);
+    for (const auto& [name, value] : vars) {
+        args.push_back(F("-v%s=%s") % name % value);
     }
 
     args.push_back(F("%s:cleanup") % test_case_name);

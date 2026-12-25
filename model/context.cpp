@@ -136,15 +136,14 @@ model::operator<<(std::ostream& output, const context& object)
             text::quote(object.cwd().str(), '\'');
 
     const std::map<std::string, std::string>& env = object.env();
+    // TODO: use std::copy and a lambda function here:
+    // https://stackoverflow.com/a/5689061/10915999 .
     bool first = true;
-    for (std::map<std::string, std::string>::const_iterator iter = env.begin();
-         iter != env.end(); ++iter) {
+    for (const auto& [name, value] : env) {
         if (!first)
             output << ", ";
         first = false;
-
-        output << F("%s=%s") % (*iter).first %
-                text::quote((*iter).second, '\'');
+        output << F("%s=%s") % name % text::quote(value, '\'');
     }
 
     output << "]}";

@@ -167,10 +167,8 @@ class report_console_hooks : public drivers::scan_results::base_hooks {
             _output << "No environment variables recorded\n";
         else {
             _output << "Environment variables:\n";
-            for (std::map<std::string, std::string>::const_iterator iter =
-                     env.begin();
-                 iter != env.end(); iter++) {
-                print_env_var("    ", (*iter).first, (*iter).second);
+            for (auto& [variable, value] : env) {
+                print_env_var("    ", variable, value);
             }
         }
     }
@@ -200,12 +198,11 @@ class report_console_hooks : public drivers::scan_results::base_hooks {
 
         _output << "\n";
         _output << "Metadata:\n";
-        for (model::properties_map::const_iterator iter = props.begin();
-             iter != props.end(); ++iter) {
-            if ((*iter).second.empty()) {
-                _output << F("    %s is empty\n") % (*iter).first;
+        for (auto& [name, value] : props) {
+            if (value.empty()) {
+                _output << F("    %s is empty\n") % name;
             } else {
-                _output << F("    %s = %s\n") % (*iter).first % (*iter).second;
+                _output << F("    %s = %s\n") % name % value;
             }
         }
 
@@ -393,7 +390,8 @@ int
 cmd_report::run(cmdline::ui* ui, const cmdline::parsed_cmdline& cmdline,
                 const config::tree& /* user_config */)
 {
-    auto output = utils::open_ostream(cmdline.get_option<cmdline::path_option>("output"));
+    auto output =
+        utils::open_ostream(cmdline.get_option<cmdline::path_option>("output"));
 
     const fs::path results_file =
         layout::find_results(results_file_open(cmdline));

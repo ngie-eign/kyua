@@ -52,12 +52,8 @@ main(const int argc, const char* const* const argv)
     const char* continuation_prefix = argv[2];
 
     const std::map<std::string, std::string> env = utils::getallenv();
-    for (std::map<std::string, std::string>::const_iterator iter = env.begin();
-         iter != env.end(); ++iter) {
-        const std::string& name = (*iter).first;
-        const std::vector<std::string> value = text::split((*iter).second,
-                                                           '\n');
-
+    for (const auto& [name, env_value] : env) {
+        const std::vector<std::string> value = text::split(env_value, '\n');
         if (value.empty()) {
             std::cout << prefix << name << "=\n";
         } else {

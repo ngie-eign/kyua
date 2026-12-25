@@ -60,10 +60,7 @@ options_help(const cmdline::options_vector& options)
 {
     text::table table(2);
 
-    for (cmdline::options_vector::const_iterator iter = options.begin();
-         iter != options.end(); iter++) {
-        const cmdline::base_option* option = *iter;
-
+    for (const auto& option : options) {
         std::string description = option->description();
         if (option->needs_arg() && option->has_default_value())
             description += F(" (default: %s)") % option->default_value();
@@ -107,12 +104,7 @@ general_help(cmdline::ui* ui, const cmdline::options_vector* options,
 
     std::map<std::string, text::table> command_tables;
 
-    for (cmdline::commands_map<cli::cli_command>::const_iterator iter =
-             commands->begin();
-         iter != commands->end(); iter++) {
-        const std::string& category = (*iter).first;
-        const std::set<std::string>& command_names = (*iter).second;
-
+    for (const auto& [category, command_names] : *commands) {
         command_tables.insert(std::map<std::string, text::table>::value_type(
             category, text::table(2)));
         text::table& table = command_tables.find(category)->second;

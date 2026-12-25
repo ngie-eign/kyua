@@ -98,11 +98,7 @@ struct model::test_program::impl {
     /// \param test_cases_ The new list of test cases.
     void set_test_cases(const model::test_cases_map& test_cases_)
     {
-        for (model::test_cases_map::const_iterator iter = test_cases_.begin();
-             iter != test_cases_.end(); ++iter) {
-            const std::string& name = (*iter).first;
-            const model::test_case& test_case = (*iter).second;
-
+        for (const auto& [name, test_case] : test_cases_) {
             PRE_MSG(name == test_case.name(),
                     F("The test case '%s' has been registered with the "
                       "non-matching name '%s'") %
