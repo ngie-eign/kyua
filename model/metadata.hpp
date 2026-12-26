@@ -108,6 +108,7 @@ public:
     metadata_builder& add_required_feature(const std::string&);
     metadata_builder& add_required_file(const utils::fs::path&);
     metadata_builder& add_required_kmod(const std::string&);
+    metadata_builder& add_required_os(const std::string&);
     metadata_builder& add_required_program(const utils::fs::path&);
 
     metadata_builder& set_allowed_architectures(const strings_set&);

@@ -205,7 +205,6 @@ ATF_TEST_CASE_BODY(junit_metadata__overrides)
             .set_required_disk_space(units::bytes(456))
             .add_required_file(fs::path("file1"))
             .set_required_memory(units::bytes(123))
-            .set_required_os("myOS")
             .add_required_program(fs::path("prog1"))
             .set_required_user("root")
             .set_timeout(datetime::delta(10, 0))
@@ -218,9 +217,9 @@ ATF_TEST_CASE_BODY(junit_metadata__overrides)
         "has_cleanup = true\n" + "is_exclusive = true\n" +
         "required_configs = config1\n" + "required_disk_space = 456\n" +
         "required_features is empty\n" + "required_files = file1\n" +
-        "required_kmods is empty\n" + "required_memory = 123\n" + "required_os = myOS\n" +
-        "required_programs = prog1\n" + "required_user = root\n" +
-        "timeout = 10\n";
+        "required_kmods is empty\n" + "required_memory = 123\n" +
+        "required_os = myOS\n" + "required_programs = prog1\n" +
+        "required_user = root\n" + "timeout = 10\n";
 
     ATF_REQUIRE_EQ(expected, drivers::junit_metadata(metadata));
 }
