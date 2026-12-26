@@ -135,6 +135,8 @@ engine::parse_atf_metadata(const model::properties_map& props)
                 mdbuilder.set_string("allowed_platforms", value);
             } else if (name == "require.memory") {
                 mdbuilder.set_string("required_memory", value);
+            } else if (name == "require.os") {
+                mdbuilder.set_string("required_os", value);
             } else if (name == "require.progs") {
                 mdbuilder.set_string("required_programs", value);
             } else if (name == "require.user") {
