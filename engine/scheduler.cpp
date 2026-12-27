@@ -138,11 +138,9 @@ append_files_listing(const fs::path& dir_path, const fs::path& output_file)
         std::set<std::string> names;
 
         const fs::directory dir(dir_path);
-        for (fs::directory::const_iterator iter = dir.begin();
-             iter != dir.end(); ++iter) {
-            if (iter->name != "." && iter->name != "..")
-                names.insert(iter->name);
-        }
+        for (const auto& dir_entry : dir)
+            if (dir_entry.name != "." && dir_entry.name != "..")
+                names.insert(dir_entry.name);
 
         if (!names.empty()) {
             output << "Files left in work directory after failure: "
@@ -887,10 +885,7 @@ struct engine::scheduler::scheduler_handle::impl {
     {
         const test_exec_data_vector tests_data = tests_needing_cleanup();
 
-        for (test_exec_data_vector::const_iterator iter = tests_data.begin();
-             iter != tests_data.end(); ++iter) {
-            const test_exec_data* test_data = *iter;
-
+        for (const auto& test_data : tests_data) {
             try {
                 sync_cleanup(test_data);
             } catch (const std::runtime_error& e) {
@@ -903,10 +898,7 @@ struct engine::scheduler::scheduler_handle::impl {
 
         const test_exec_data_vector td = tests_needing_execenv_cleanup();
 
-        for (test_exec_data_vector::const_iterator iter = td.begin();
-             iter != td.end(); ++iter) {
-            const test_exec_data* test_data = *iter;
-
+        for (const auto& test_data : td) {
             try {
                 sync_execenv_cleanup(test_data);
             } catch (const std::runtime_error& e) {
@@ -929,7 +921,6 @@ struct engine::scheduler::scheduler_handle::impl {
         for (exec_data_map::const_iterator iter = all_exec_data.begin();
              iter != all_exec_data.end(); ++iter) {
             const exec_data_ptr data = (*iter).second;
-
             try {
                 test_exec_data* test_data =
                     &dynamic_cast<test_exec_data&>(*data.get());
@@ -959,7 +950,6 @@ struct engine::scheduler::scheduler_handle::impl {
         for (exec_data_map::const_iterator iter = all_exec_data.begin();
              iter != all_exec_data.end(); ++iter) {
             const exec_data_ptr data = (*iter).second;
-
             try {
                 test_exec_data* test_data =
                     &dynamic_cast<test_exec_data&>(*data.get());

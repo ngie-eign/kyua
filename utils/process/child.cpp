@@ -133,9 +133,8 @@ static void
 log_exec(const fs::path& program, const process::args_vector& args)
 {
     std::string plain_command = program.str();
-    for (process::args_vector::const_iterator iter = args.begin();
-         iter != args.end(); ++iter)
-        plain_command += F(" %s") % *iter;
+    for (const auto& arg : args)
+        plain_command += F(" %s") % arg;
     LD(F("Executing %s") % plain_command);
 }
 

@@ -226,7 +226,7 @@ jail::create(const std::string& jail_name, const std::string& jail_params)
 /// \param args The arguments to pass to the binary, without the program name.
 void
 jail::exec(const std::string& jail_name, const fs::path& program,
-           const args_vector& args) throw()
+           const args_vector& args) noexcept
 {
     // get work dir prepared by kyua
     char cwd[PATH_MAX];

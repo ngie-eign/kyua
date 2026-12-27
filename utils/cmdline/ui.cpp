@@ -168,9 +168,8 @@ cmdline::ui::out_wrap(const std::string& message)
     if (max_width) {
         const std::vector<std::string> lines = text::refill(message,
                                                             max_width.get());
-        for (std::vector<std::string>::const_iterator iter = lines.begin();
-             iter != lines.end(); iter++)
-            out(*iter);
+        for (const auto& line : lines)
+            out(line);
     } else
         out(message);
 }
@@ -194,6 +193,8 @@ cmdline::ui::out_tag_wrap(const std::string& tag, const std::string& message,
         const std::vector<std::string> lines = text::refill(message,
                                                             max_width.get() -
                                                                 tag.length());
+        // TODO: convert to `std::for_each(..)` and/or use std::ios methods to
+        // fill whitespace appropriately.
         for (std::vector<std::string>::const_iterator iter = lines.begin();
              iter != lines.end(); iter++) {
             if (repeat || iter == lines.begin())
@@ -224,10 +225,10 @@ cmdline::ui::out_table(const text::table& table,
     if (max_width)
         formatter.set_table_width(max_width.get() - prefix.length());
 
+    // TODO: convert to `std::for_each(..)`.
     const std::vector<std::string> lines = formatter.format(table);
-    for (std::vector<std::string>::const_iterator iter = lines.begin();
-         iter != lines.end(); ++iter)
-        out(prefix + *iter);
+    for (const auto& line : lines)
+        out(prefix + line);
 }
 
 /// Formats and prints an error message.

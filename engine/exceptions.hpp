@@ -42,14 +42,14 @@ namespace engine {
 class error : public std::runtime_error {
 public:
     explicit error(const std::string&);
-    virtual ~error(void) throw();
+    virtual ~error(void) noexcept = default;
 };
 
 /// Error while processing data.
 class format_error : public error {
 public:
     explicit format_error(const std::string&);
-    virtual ~format_error(void) throw();
+    virtual ~format_error(void) noexcept = default;
 };
 
 /// Error while parsing external data.
@@ -62,7 +62,7 @@ public:
     std::string reason;
 
     explicit load_error(const utils::fs::path&, const std::string&);
-    virtual ~load_error(void) throw();
+    virtual ~load_error(void) noexcept = default;
 };
 
 } // namespace engine

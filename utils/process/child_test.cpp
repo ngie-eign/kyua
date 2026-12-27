@@ -202,7 +202,7 @@ get_helpers(const atf::tests::tc* tc)
 /// \return Always -1.
 template <int Errno>
 static pid_t
-fork_fail(void) throw()
+fork_fail(void) noexcept
 {
     errno = Errno;
     return -1;
@@ -218,7 +218,7 @@ fork_fail(void) throw()
 /// \return The opened file handle or -1 on error.
 template <int Errno>
 static int
-open_fail(const char* path, const int flags, ...) throw()
+open_fail(const char* path, const int flags, ...) noexcept
 {
     if (std::strcmp(path, "raise-error") == 0) {
         errno = Errno;
@@ -239,7 +239,7 @@ open_fail(const char* path, const int flags, ...) throw()
 /// \return Always -1.
 template <int Errno>
 static int
-pipe_fail(int* /* fildes */) throw()
+pipe_fail(int* /* fildes */) noexcept
 {
     errno = Errno;
     return -1;

@@ -98,10 +98,8 @@ signal_handler(const int signo)
 
     fired_signal = signo;
 
-    for (pids_set::const_iterator iter = pids_to_kill.begin();
-         iter != pids_to_kill.end(); ++iter) {
-        process::terminate_group(*iter);
-    }
+    for (const auto& pid_to_kill : pids_to_kill)
+        process::terminate_group(pid_to_kill);
 }
 
 /// Installs signal handlers for potential interrupts.

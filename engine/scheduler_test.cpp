@@ -187,9 +187,8 @@ class mock_interface : public scheduler::interface {
     {
         std::cout << F("Test program: %s\n") % test_program.relative_path();
         std::cout << F("Test case: %s\n") % test_case_name;
-        for (config::properties_map::const_iterator iter = vars.begin();
-             iter != vars.end(); ++iter) {
-            std::cout << F("%s=%s\n") % (*iter).first % (*iter).second;
+        for (const auto& [name, value] : vars) {
+            std::cout << F("%s=%s\n") % name % value;
         }
 
         std::cerr << F("stderr: %s\n") % test_case_name;

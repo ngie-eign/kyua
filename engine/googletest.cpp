@@ -150,10 +150,8 @@ engine::googletest_interface::exec_test(
     const config::properties_map& vars,
     const fs::path& /* control_directory */) const
 {
-    for (config::properties_map::const_iterator iter = vars.begin();
-         iter != vars.end(); ++iter) {
-        utils::setenv(F("TEST_ENV_%s") % (*iter).first, (*iter).second);
-    }
+    for (const auto& [var, value] : vars)
+        utils::setenv(F("TEST_ENV_%s") % var, value);
 
     process::args_vector args{ "--gtest_color=no",
                                F("--gtest_filter=%s") % (test_case_name) };

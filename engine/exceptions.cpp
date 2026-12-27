@@ -38,20 +38,10 @@ engine::error::error(const std::string& message) : std::runtime_error(message)
 {
 }
 
-/// Destructor for the error.
-engine::error::~error(void) throw()
-{
-}
-
 /// Constructs a new format_error.
 ///
 /// \param reason_ Description of the format problem.
 engine::format_error::format_error(const std::string& reason_) : error(reason_)
-{
-}
-
-/// Destructor for the error.
-engine::format_error::~format_error(void) throw()
 {
 }
 
@@ -64,10 +54,5 @@ engine::load_error::load_error(const fs::path& file_,
     error(F("Load of '%s' failed: %s") % file_ % reason_),
     file(file_),
     reason(reason_)
-{
-}
-
-/// Destructor for the error.
-engine::load_error::~load_error(void) throw()
 {
 }

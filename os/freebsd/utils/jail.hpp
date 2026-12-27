@@ -51,7 +51,7 @@ public:
     void create(const std::string& jail_name, const std::string& jail_params);
     void exec
         [[noreturn]] (const std::string& jail_name, const fs::path& program,
-                      const args_vector& args) throw();
+                      const args_vector& args) noexcept;
     void remove(const std::string& jail_name);
 };
 

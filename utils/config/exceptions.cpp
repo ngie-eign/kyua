@@ -40,7 +40,7 @@ config::error::error(const std::string& message) : std::runtime_error(message)
 }
 
 /// Destructor for the error.
-config::error::~error(void) throw()
+config::error::~error(void) noexcept
 {
 }
 
@@ -56,7 +56,7 @@ config::bad_combination_error::bad_combination_error(
 }
 
 /// Destructor for the error.
-config::bad_combination_error::~bad_combination_error(void) throw()
+config::bad_combination_error::~bad_combination_error(void) noexcept
 {
 }
 
@@ -69,7 +69,7 @@ config::invalid_key_error::invalid_key_error(const std::string& message) :
 }
 
 /// Destructor for the error.
-config::invalid_key_error::~invalid_key_error(void) throw()
+config::invalid_key_error::~invalid_key_error(void) noexcept
 {
 }
 
@@ -85,7 +85,7 @@ config::invalid_key_value::invalid_key_value(const detail::tree_key& key,
 }
 
 /// Destructor for the error.
-config::invalid_key_value::~invalid_key_value(void) throw()
+config::invalid_key_value::~invalid_key_value(void) noexcept
 {
 }
 
@@ -97,7 +97,7 @@ config::syntax_error::syntax_error(const std::string& message) : error(message)
 }
 
 /// Destructor for the error.
-config::syntax_error::~syntax_error(void) throw()
+config::syntax_error::~syntax_error(void) noexcept
 {
 }
 
@@ -114,7 +114,7 @@ config::unknown_key_error::unknown_key_error(const detail::tree_key& key,
 }
 
 /// Destructor for the error.
-config::unknown_key_error::~unknown_key_error(void) throw()
+config::unknown_key_error::~unknown_key_error(void) noexcept
 {
 }
 
@@ -126,6 +126,6 @@ config::value_error::value_error(const std::string& message) : error(message)
 }
 
 /// Destructor for the error.
-config::value_error::~value_error(void) throw()
+config::value_error::~value_error(void) noexcept
 {
 }

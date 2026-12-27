@@ -37,7 +37,7 @@ store::error::error(const std::string& message) : std::runtime_error(message)
 }
 
 /// Destructor for the error.
-store::error::~error(void) throw()
+store::error::~error(void) noexcept
 {
 }
 
@@ -50,7 +50,7 @@ store::integrity_error::integrity_error(const std::string& message) :
 }
 
 /// Destructor for the error.
-store::integrity_error::~integrity_error(void) throw()
+store::integrity_error::~integrity_error(void) noexcept
 {
 }
 
@@ -66,7 +66,7 @@ store::old_schema_error::old_schema_error(const int version) :
 }
 
 /// Destructor for the error.
-store::old_schema_error::~old_schema_error(void) throw()
+store::old_schema_error::~old_schema_error(void) noexcept
 {
 }
 

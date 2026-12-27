@@ -78,10 +78,9 @@ put_env_vars(sqlite::database& db,
     sqlite::statement stmt =
         db.create_statement("INSERT INTO env_vars (var_name, var_value) "
                             "VALUES (:var_name, :var_value)");
-    for (std::map<std::string, std::string>::const_iterator iter = env.begin();
-         iter != env.end(); iter++) {
-        stmt.bind(":var_name", (*iter).first);
-        stmt.bind(":var_value", (*iter).second);
+    for (const auto& [name, value] : env) {
+        stmt.bind(":var_name", name);
+        stmt.bind(":var_value", value);
         stmt.step_without_results();
         stmt.reset();
     }

@@ -116,7 +116,7 @@ safe_waitpid(const pid_t pid)
 /// \param program The binary to execute.
 /// \param args The arguments to pass to the binary, without the program name.
 void
-process::exec(const fs::path& program, const args_vector& args) throw()
+process::exec(const fs::path& program, const args_vector& args) noexcept
 {
     try {
         exec_unsafe(program, args);

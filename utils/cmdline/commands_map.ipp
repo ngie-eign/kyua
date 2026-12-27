@@ -43,9 +43,8 @@ cmdline::commands_map<BaseCommand>::commands_map(void)
 template <typename BaseCommand>
 cmdline::commands_map<BaseCommand>::~commands_map(void)
 {
-    for (typename impl_map::iterator iter = _commands.begin();
-         iter != _commands.end(); iter++)
-        delete (*iter).second;
+    for (const auto& [command, category] : _commands)
+        delete category;
 }
 
 /// Inserts a new command into the map.

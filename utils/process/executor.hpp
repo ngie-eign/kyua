@@ -62,6 +62,8 @@
 #if !defined(UTILS_PROCESS_EXECUTOR_HPP)
 #define UTILS_PROCESS_EXECUTOR_HPP
 
+#include <sys/types.h>
+
 #include <cstddef>
 #include <memory>
 
@@ -114,9 +116,9 @@ class exec_handle {
     exec_handle(std::shared_ptr<impl>);
 
 public:
-    ~exec_handle(void);
+    ~exec_handle(void) = default;
 
-    int pid(void) const;
+    pid_t pid(void) const;
     utils::fs::path control_directory(void) const;
     utils::fs::path work_directory(void) const;
     const utils::fs::path& stdout_file(void) const;
@@ -144,7 +146,7 @@ class exit_handle {
     detail::refcnt_t state_owners(void) const;
 
 public:
-    ~exit_handle(void);
+    ~exit_handle(void) = default;
 
     void cleanup(void);
 
@@ -171,7 +173,7 @@ class executor_handle {
     std::shared_ptr<impl> _pimpl;
 
     friend executor_handle setup(void);
-    executor_handle(void) throw();
+    executor_handle(void) noexcept;
 
     utils::fs::path spawn_pre(void);
     exec_handle spawn_post(const utils::fs::path&, const utils::fs::path&,
@@ -186,7 +188,7 @@ class executor_handle {
                                     std::unique_ptr<utils::process::child>);
 
 public:
-    ~executor_handle(void);
+    ~executor_handle(void) = default;
 
     const utils::fs::path& root_work_directory(void) const;
 

@@ -37,7 +37,7 @@ model::error::error(const std::string& message) : std::runtime_error(message)
 }
 
 /// Destructor for the error.
-model::error::~error(void) throw()
+model::error::~error(void) noexcept
 {
 }
 
@@ -49,7 +49,7 @@ model::format_error::format_error(const std::string& message) : error(message)
 }
 
 /// Destructor for the error.
-model::format_error::~format_error(void) throw()
+model::format_error::~format_error(void) noexcept
 {
 }
 
@@ -62,6 +62,6 @@ model::not_found_error::not_found_error(const std::string& message) :
 }
 
 /// Destructor for the error.
-model::not_found_error::~not_found_error(void) throw()
+model::not_found_error::~not_found_error(void) noexcept
 {
 }

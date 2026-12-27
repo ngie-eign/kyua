@@ -41,7 +41,7 @@ fs::error::error(const std::string& message) : std::runtime_error(message)
 }
 
 /// Destructor for the error.
-fs::error::~error(void) throw()
+fs::error::~error(void) noexcept
 {
 }
 
@@ -57,7 +57,7 @@ fs::invalid_path_error::invalid_path_error(const std::string& textual_path,
 }
 
 /// Destructor for the error.
-fs::invalid_path_error::~invalid_path_error(void) throw()
+fs::invalid_path_error::~invalid_path_error(void) noexcept
 {
 }
 
@@ -86,7 +86,7 @@ fs::join_error::join_error(const std::string& textual_path1_,
 }
 
 /// Destructor for the error.
-fs::join_error::~join_error(void) throw()
+fs::join_error::~join_error(void) noexcept
 {
 }
 
@@ -119,13 +119,13 @@ fs::system_error::system_error(const std::string& message_, const int errno_) :
 }
 
 /// Destructor for the error.
-fs::system_error::~system_error(void) throw()
+fs::system_error::~system_error(void) noexcept
 {
 }
 
 /// \return The original errno code.
 int
-fs::system_error::original_errno(void) const throw()
+fs::system_error::original_errno(void) const noexcept
 {
     return _original_errno;
 }
@@ -140,6 +140,6 @@ fs::unsupported_operation_error::unsupported_operation_error(
 }
 
 /// Destructor for the error.
-fs::unsupported_operation_error::~unsupported_operation_error(void) throw()
+fs::unsupported_operation_error::~unsupported_operation_error(void) noexcept
 {
 }

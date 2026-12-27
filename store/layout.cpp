@@ -71,15 +71,14 @@ find_latest(const std::string& test_suite)
         std::string latest;
 
         const fs::directory dir(store_dir);
-        for (fs::directory::const_iterator iter = dir.begin();
-             iter != dir.end(); ++iter) {
-            if (!iter->name.starts_with(prefix))
+        for (const auto& dir_entry : dir) {
+            if (!dir_entry.name.starts_with(prefix))
                 continue;
 
-            if (std::regex_match(iter->name.substr(prefix.size()),
+            if (std::regex_match(dir_entry.name.substr(prefix.size()),
                                  suffix_regex)) {
-                if (latest.empty() || iter->name > latest) {
-                    latest = iter->name;
+                if (latest.empty() || dir_entry.name > latest) {
+                    latest = dir_entry.name;
                 }
             } else {
                 // Not a database file; skip.

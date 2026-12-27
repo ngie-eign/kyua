@@ -41,7 +41,7 @@ namespace signals {
 class error : public std::runtime_error {
 public:
     explicit error(const std::string&);
-    ~error(void) throw();
+    ~error(void) noexcept;
 };
 
 /// Denotes the reception of a signal to controlledly terminate execution.
@@ -51,7 +51,7 @@ class interrupted_error : public error {
 
 public:
     explicit interrupted_error(const int signo_);
-    ~interrupted_error(void) throw();
+    ~interrupted_error(void) noexcept;
 
     int signo(void) const;
 };
@@ -67,9 +67,9 @@ class system_error : public error {
 
 public:
     explicit system_error(const std::string&, const int);
-    ~system_error(void) throw();
+    ~system_error(void) noexcept;
 
-    int original_errno(void) const throw();
+    int original_errno(void) const noexcept;
 };
 
 } // namespace signals

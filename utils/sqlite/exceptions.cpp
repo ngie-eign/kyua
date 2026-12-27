@@ -77,7 +77,7 @@ sqlite::error::error(const optional<fs::path>& db_filename_,
 }
 
 /// Destructor for the error.
-sqlite::error::~error(void) throw()
+sqlite::error::~error(void) noexcept
 {
 }
 
@@ -105,7 +105,7 @@ sqlite::api_error::api_error(const optional<fs::path>& db_filename_,
 }
 
 /// Destructor for the error.
-sqlite::api_error::~api_error(void) throw()
+sqlite::api_error::~api_error(void) noexcept
 {
 }
 
@@ -147,7 +147,7 @@ sqlite::invalid_column_error::invalid_column_error(
 }
 
 /// Destructor for the error.
-sqlite::invalid_column_error::~invalid_column_error(void) throw()
+sqlite::invalid_column_error::~invalid_column_error(void) noexcept
 {
 }
 

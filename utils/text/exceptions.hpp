@@ -41,28 +41,28 @@ namespace text {
 class error : public std::runtime_error {
 public:
     explicit error(const std::string&);
-    ~error(void) throw();
+    ~error(void) noexcept;
 };
 
 /// Exception denoting an error in a regular expression.
 class regex_error : public error {
 public:
     explicit regex_error(const std::string&);
-    ~regex_error(void) throw();
+    ~regex_error(void) noexcept;
 };
 
 /// Exception denoting an error while parsing templates.
 class syntax_error : public error {
 public:
     explicit syntax_error(const std::string&);
-    ~syntax_error(void) throw();
+    ~syntax_error(void) noexcept;
 };
 
 /// Exception denoting an error in a text value format.
 class value_error : public error {
 public:
     explicit value_error(const std::string&);
-    ~value_error(void) throw();
+    ~value_error(void) noexcept;
 };
 
 } // namespace text

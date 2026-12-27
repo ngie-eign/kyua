@@ -40,14 +40,14 @@ namespace store {
 class error : public std::runtime_error {
 public:
     explicit error(const std::string&);
-    virtual ~error(void) throw();
+    virtual ~error(void) noexcept;
 };
 
 /// The data in the database is inconsistent.
 class integrity_error : public error {
 public:
     explicit integrity_error(const std::string&);
-    virtual ~integrity_error(void) throw();
+    virtual ~integrity_error(void) noexcept;
 };
 
 /// The database schema is old and needs a migration.
@@ -57,7 +57,7 @@ class old_schema_error : public error {
 
 public:
     explicit old_schema_error(const int);
-    virtual ~old_schema_error(void) throw();
+    virtual ~old_schema_error(void) noexcept;
 
     int old_version(void) const;
 };

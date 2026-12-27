@@ -40,7 +40,7 @@
 namespace utils {
 namespace process {
 
-void exec [[noreturn]] (const utils::fs::path&, const args_vector&) throw();
+void exec [[noreturn]] (const utils::fs::path&, const args_vector&) noexcept;
 void exec_unsafe [[noreturn]] (const utils::fs::path&, const args_vector&);
 void terminate_group(const int);
 void terminate_self_with [[noreturn]] (const status&);

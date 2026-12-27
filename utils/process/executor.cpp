@@ -117,7 +117,7 @@ utils::process::executor::detail::setup_child(
 /// Internal implementation for the exec_handle class.
 struct utils::process::executor::exec_handle::impl {
     /// PID of the process being run.
-    int pid;
+    pid_t pid;
 
     /// Path to the subprocess-specific work directory.
     fs::path control_directory;
@@ -158,7 +158,7 @@ struct utils::process::executor::exec_handle::impl {
     ///     For first-time processes, this should be a new counter set to 0;
     ///     for followup processes, this should point to the same counter used
     ///     by the preceding process.
-    impl(const int pid_, const fs::path& control_directory_,
+    impl(const pid_t pid_, const fs::path& control_directory_,
          const fs::path& stdout_file_, const fs::path& stderr_file_,
          const datetime::timestamp& start_time_, const datetime::delta& timeout,
          const optional<passwd::user> unprivileged_user_,
@@ -187,11 +187,6 @@ private:
 ///
 /// \param pimpl Constructed internal implementation.
 executor::exec_handle::exec_handle(std::shared_ptr<impl> pimpl) : _pimpl(pimpl)
-{
-}
-
-/// Destructor.
-executor::exec_handle::~exec_handle(void)
 {
 }
 
@@ -394,11 +389,6 @@ executor::exit_handle::exit_handle(std::shared_ptr<impl> pimpl) : _pimpl(pimpl)
 {
 }
 
-/// Destructor.
-executor::exit_handle::~exit_handle(void)
-{
-}
-
 /// Cleans up the subprocess status.
 ///
 /// This function should be called explicitly as it provides the means to
@@ -579,11 +569,7 @@ struct utils::process::executor::executor_handle::impl {
     {
         PRE(!cleaned);
 
-        for (exec_handles_map::const_iterator iter = all_exec_handles.begin();
-             iter != all_exec_handles.end(); ++iter) {
-            const int& pid = (*iter).first;
-            const exec_handle& data = (*iter).second;
-
+        for (const auto& [pid, data] : all_exec_handles) {
             process::terminate_group(pid);
             int status;
             if (::waitpid(pid, &status, 0) == -1) {
@@ -713,12 +699,8 @@ private:
 };
 
 /// Constructor.
-executor::executor_handle::executor_handle(void) throw() : _pimpl(new impl())
-{
-}
-
-/// Destructor.
-executor::executor_handle::~executor_handle(void)
+executor::executor_handle::executor_handle(void) noexcept :
+    _pimpl(std::make_unique<impl>())
 {
 }
 
@@ -883,7 +865,7 @@ executor::executor_handle::wait_any(void)
 ///
 /// \return A pointer to an object describing the subprocess.
 executor::exit_handle
-executor::executor_handle::reap(const int pid)
+executor::executor_handle::reap(const pid_t pid)
 {
     return _pimpl->reap(pid);
 }

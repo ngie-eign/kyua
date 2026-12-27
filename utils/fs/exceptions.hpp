@@ -42,7 +42,7 @@ namespace fs {
 class error : public std::runtime_error {
 public:
     explicit error(const std::string&);
-    virtual ~error(void) throw();
+    virtual ~error(void) noexcept;
 };
 
 /// Error denoting an invalid path while constructing a fs::path object.
@@ -52,7 +52,7 @@ class invalid_path_error : public error {
 
 public:
     explicit invalid_path_error(const std::string&, const std::string&);
-    virtual ~invalid_path_error(void) throw();
+    virtual ~invalid_path_error(void) noexcept;
 
     const std::string& invalid_path(void) const;
 };
@@ -68,7 +68,7 @@ class join_error : public error {
 public:
     explicit join_error(const std::string&, const std::string&,
                         const std::string&);
-    virtual ~join_error(void) throw();
+    virtual ~join_error(void) noexcept;
 
     const std::string& textual_path1(void) const;
     const std::string& textual_path2(void) const;
@@ -85,16 +85,16 @@ class system_error : public error {
 
 public:
     explicit system_error(const std::string&, const int);
-    ~system_error(void) throw();
+    ~system_error(void) noexcept;
 
-    int original_errno(void) const throw();
+    int original_errno(void) const noexcept;
 };
 
 /// Exception to denote an unsupported operation.
 class unsupported_operation_error : public error {
 public:
     explicit unsupported_operation_error(const std::string&);
-    virtual ~unsupported_operation_error(void) throw();
+    virtual ~unsupported_operation_error(void) noexcept;
 };
 
 } // namespace fs

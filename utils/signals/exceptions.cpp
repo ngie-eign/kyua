@@ -41,7 +41,7 @@ signals::error::error(const std::string& message) : std::runtime_error(message)
 }
 
 /// Destructor for the error.
-signals::error::~error(void) throw()
+signals::error::~error(void) noexcept
 {
 }
 
@@ -55,7 +55,7 @@ signals::interrupted_error::interrupted_error(const int signo_) :
 }
 
 /// Destructor for the error.
-signals::interrupted_error::~interrupted_error(void) throw()
+signals::interrupted_error::~interrupted_error(void) noexcept
 {
 }
 
@@ -80,13 +80,13 @@ signals::system_error::system_error(const std::string& message_,
 }
 
 /// Destructor for the error.
-signals::system_error::~system_error(void) throw()
+signals::system_error::~system_error(void) noexcept
 {
 }
 
 /// \return The original errno value.
 int
-signals::system_error::original_errno(void) const throw()
+signals::system_error::original_errno(void) const noexcept
 {
     return _original_errno;
 }

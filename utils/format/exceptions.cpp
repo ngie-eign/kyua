@@ -40,7 +40,7 @@ error::error(const std::string& message) : std::runtime_error(message)
 }
 
 /// Destructor for the error.
-error::~error(void) throw()
+error::~error(void) noexcept
 {
 }
 
@@ -56,7 +56,7 @@ bad_format_error::bad_format_error(const std::string& format_,
 }
 
 /// Destructor for the error.
-bad_format_error::~bad_format_error(void) throw()
+bad_format_error::~bad_format_error(void) noexcept
 {
 }
 
@@ -83,7 +83,7 @@ extra_args_error::extra_args_error(const std::string& format_,
 }
 
 /// Destructor for the error.
-extra_args_error::~extra_args_error(void) throw()
+extra_args_error::~extra_args_error(void) noexcept
 {
 }
 

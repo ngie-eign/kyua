@@ -60,8 +60,8 @@ utils::config::detail::parse_key(const std::string& str)
     const tree_key key = text::split(str, '.');
     if (key.empty())
         throw invalid_key_error("Empty key");
-    for (tree_key::const_iterator iter = key.begin(); iter != key.end(); iter++)
-        if ((*iter).empty())
+    for (const auto& component : key)
+        if (component.empty())
             throw invalid_key_error(F("Empty component in key '%s'") % str);
     return key;
 }

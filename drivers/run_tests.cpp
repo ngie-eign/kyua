@@ -126,7 +126,7 @@ put_test_result(const int64_t test_case_id,
 /// \return The test result if the cleanup succeeds; a broken test result
 /// otherwise.
 model::test_result
-safe_cleanup(scheduler::test_result_handle handle) throw()
+safe_cleanup(scheduler::test_result_handle handle) noexcept
 {
     try {
         handle.cleanup();

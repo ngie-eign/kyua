@@ -45,21 +45,21 @@ namespace model {
 class error : public std::runtime_error {
 public:
     explicit error(const std::string&);
-    virtual ~error(void) throw();
+    virtual ~error(void) noexcept;
 };
 
 /// Error while parsing external data.
 class format_error : public error {
 public:
     explicit format_error(const std::string&);
-    virtual ~format_error(void) throw();
+    virtual ~format_error(void) noexcept;
 };
 
 /// A requested element could not be found.
 class not_found_error : public error {
 public:
     explicit not_found_error(const std::string&);
-    virtual ~not_found_error(void) throw();
+    virtual ~not_found_error(void) noexcept;
 };
 
 } // namespace model

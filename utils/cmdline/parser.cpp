@@ -313,9 +313,7 @@ cmdline::parse(const int argc, const char* const* argv,
 
     std::map<std::string, std::vector<std::string>> option_values;
 
-    for (cmdline::options_vector::const_iterator iter = options.begin();
-         iter != options.end(); iter++) {
-        const cmdline::base_option* option = *iter;
+    for (const auto& option : options) {
         if (option->needs_arg() && option->has_default_value() &&
             !option->arg_is_optional()) {
             option_values[option->long_name()].push_back(

@@ -49,7 +49,7 @@ class error : public std::runtime_error {
 
 public:
     explicit error(const utils::optional<utils::fs::path>&, const std::string&);
-    virtual ~error(void) throw();
+    virtual ~error(void) noexcept;
 
     const utils::optional<utils::fs::path>& db_filename(void) const;
 };
@@ -62,7 +62,7 @@ class api_error : public error {
 public:
     explicit api_error(const utils::optional<utils::fs::path>&,
                        const std::string&, const std::string&);
-    virtual ~api_error(void) throw();
+    virtual ~api_error(void) noexcept;
 
     static api_error from_database(database&, const std::string&);
 
@@ -77,7 +77,7 @@ class invalid_column_error : public error {
 public:
     explicit invalid_column_error(const utils::optional<utils::fs::path>&,
                                   const std::string&);
-    virtual ~invalid_column_error(void) throw();
+    virtual ~invalid_column_error(void) noexcept;
 
     const std::string& column_name(void) const;
 };

@@ -38,7 +38,7 @@ text::error::error(const std::string& message) : std::runtime_error(message)
 }
 
 /// Destructor for the error.
-text::error::~error(void) throw()
+text::error::~error(void) noexcept
 {
 }
 
@@ -50,7 +50,7 @@ text::regex_error::regex_error(const std::string& message) : error(message)
 }
 
 /// Destructor for the error.
-text::regex_error::~regex_error(void) throw()
+text::regex_error::~regex_error(void) noexcept
 {
 }
 
@@ -62,7 +62,7 @@ text::syntax_error::syntax_error(const std::string& message) : error(message)
 }
 
 /// Destructor for the error.
-text::syntax_error::~syntax_error(void) throw()
+text::syntax_error::~syntax_error(void) noexcept
 {
 }
 
@@ -74,6 +74,6 @@ text::value_error::value_error(const std::string& message) : error(message)
 }
 
 /// Destructor for the error.
-text::value_error::~value_error(void) throw()
+text::value_error::~value_error(void) noexcept
 {
 }

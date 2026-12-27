@@ -41,7 +41,7 @@ process::error::error(const std::string& message) : std::runtime_error(message)
 }
 
 /// Destructor for the error.
-process::error::~error(void) throw()
+process::error::~error(void) noexcept
 {
 }
 
@@ -57,13 +57,13 @@ process::system_error::system_error(const std::string& message_,
 }
 
 /// Destructor for the error.
-process::system_error::~system_error(void) throw()
+process::system_error::~system_error(void) noexcept
 {
 }
 
 /// \return The original errno value.
 int
-process::system_error::original_errno(void) const throw()
+process::system_error::original_errno(void) const noexcept
 {
     return _original_errno;
 }
@@ -77,6 +77,6 @@ process::timeout_error::timeout_error(const std::string& message_) :
 }
 
 /// Destructor for the error.
-process::timeout_error::~timeout_error(void) throw()
+process::timeout_error::~timeout_error(void) noexcept
 {
 }

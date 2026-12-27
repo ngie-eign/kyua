@@ -42,14 +42,14 @@ namespace cmdline {
 class error : public std::runtime_error {
 public:
     explicit error(const std::string&);
-    ~error(void) throw();
+    ~error(void) noexcept;
 };
 
 /// Generic error to describe problems caused by the user.
 class usage_error : public error {
 public:
     explicit usage_error(const std::string&);
-    ~usage_error(void) throw();
+    ~usage_error(void) noexcept;
 };
 
 /// Error denoting that no argument was provided to an option that required one.
@@ -59,7 +59,7 @@ class missing_option_argument_error : public usage_error {
 
 public:
     explicit missing_option_argument_error(const std::string&);
-    ~missing_option_argument_error(void) throw();
+    ~missing_option_argument_error(void) noexcept;
 
     const std::string& option(void) const;
 };
@@ -78,7 +78,7 @@ class option_argument_value_error : public usage_error {
 public:
     explicit option_argument_value_error(const std::string&, const std::string&,
                                          const std::string&);
-    ~option_argument_value_error(void) throw();
+    ~option_argument_value_error(void) noexcept;
 
     const std::string& option(void) const;
     const std::string& argument(void) const;
@@ -91,7 +91,7 @@ class unknown_option_error : public usage_error {
 
 public:
     explicit unknown_option_error(const std::string&);
-    ~unknown_option_error(void) throw();
+    ~unknown_option_error(void) noexcept;
 
     const std::string& option(void) const;
 };

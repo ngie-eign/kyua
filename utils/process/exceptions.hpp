@@ -41,7 +41,7 @@ namespace process {
 class error : public std::runtime_error {
 public:
     explicit error(const std::string&);
-    ~error(void) throw();
+    ~error(void) noexcept;
 };
 
 /// Exceptions for errno-based errors.
@@ -55,16 +55,16 @@ class system_error : public error {
 
 public:
     explicit system_error(const std::string&, const int);
-    ~system_error(void) throw();
+    ~system_error(void) noexcept;
 
-    int original_errno(void) const throw();
+    int original_errno(void) const noexcept;
 };
 
 /// Denotes that a deadline was exceeded.
 class timeout_error : public error {
 public:
     explicit timeout_error(const std::string&);
-    ~timeout_error(void) throw();
+    ~timeout_error(void) noexcept;
 };
 
 } // namespace process

@@ -240,9 +240,8 @@ engine::test_filters::match_test_program(const fs::path& name) const
         return true;
 
     bool matches = false;
-    for (std::set<test_filter>::const_iterator iter = _filters.begin();
-         !matches && iter != _filters.end(); iter++) {
-        matches = (*iter).matches_test_program(name);
+    for (const auto& test_filter : _filters) {
+        matches = test_filter.matches_test_program(name);
     }
     return matches;
 }
@@ -265,10 +264,9 @@ engine::test_filters::match_test_case(const fs::path& test_program,
     }
 
     optional<test_filter> found = none;
-    for (std::set<test_filter>::const_iterator iter = _filters.begin();
-         !found && iter != _filters.end(); iter++) {
-        if ((*iter).matches_test_case(test_program, test_case))
-            found = *iter;
+    for (const auto& test_filter : _filters) {
+        if (test_filter.matches_test_case(test_program, test_case))
+            found = test_filter;
     }
     INV(!found || match_test_program(test_program));
     return match(static_cast<bool>(found), found);

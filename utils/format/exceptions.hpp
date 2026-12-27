@@ -42,7 +42,7 @@ namespace format {
 class error : public std::runtime_error {
 public:
     explicit error(const std::string&);
-    virtual ~error(void) throw();
+    virtual ~error(void) noexcept;
 };
 
 /// Error denoting a bad format string.
@@ -52,7 +52,7 @@ class bad_format_error : public error {
 
 public:
     explicit bad_format_error(const std::string&, const std::string&);
-    virtual ~bad_format_error(void) throw();
+    virtual ~bad_format_error(void) noexcept;
 
     const std::string& format(void) const;
 };
@@ -67,7 +67,7 @@ class extra_args_error : public error {
 
 public:
     explicit extra_args_error(const std::string&, const std::string&);
-    virtual ~extra_args_error(void) throw();
+    virtual ~extra_args_error(void) noexcept;
 
     const std::string& format(void) const;
     const std::string& arg(void) const;

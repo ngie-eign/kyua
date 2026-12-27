@@ -211,11 +211,8 @@ format_row(const text::table_row& row, const text::widths_vector& widths,
     }
 
     std::vector<std::string> lines;
-    for (std::vector<text::table_row>::const_iterator iter =
-             textual_rows.begin();
-         iter != textual_rows.end(); ++iter) {
-        lines.push_back(text::join(*iter, separator));
-    }
+    for (const auto& textual_row : textual_rows)
+        lines.push_back(text::join(textual_row, separator));
     return lines;
 }
 
@@ -392,8 +389,8 @@ text::table_formatter::format(const table& t) const
         if (_table_width != 0)
             refill_widths(widths, _table_width, _separator.length());
 
-        for (table::const_iterator iter = t.begin(); iter != t.end(); ++iter) {
-            const std::vector<std::string> sublines = format_row(*iter, widths,
+        for (const auto& row : t) {
+            const std::vector<std::string> sublines = format_row(row, widths,
                                                                  _separator);
             std::copy(sublines.begin(), sublines.end(),
                       std::back_inserter(lines));

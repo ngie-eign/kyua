@@ -46,7 +46,7 @@ cmdline::error::error(const std::string& message) : std::runtime_error(message)
 }
 
 /// Destructor for the error.
-cmdline::error::~error(void) throw()
+cmdline::error::~error(void) noexcept
 {
 }
 
@@ -58,7 +58,7 @@ cmdline::usage_error::usage_error(const std::string& message) : error(message)
 }
 
 /// Destructor for the error.
-cmdline::usage_error::~usage_error(void) throw()
+cmdline::usage_error::~usage_error(void) noexcept
 {
 }
 
@@ -76,7 +76,7 @@ cmdline::missing_option_argument_error::missing_option_argument_error(
 
 /// Destructor for the error.
 cmdline::missing_option_argument_error::~missing_option_argument_error(
-    void) throw()
+    void) noexcept
 {
 }
 
@@ -108,7 +108,8 @@ cmdline::option_argument_value_error::option_argument_value_error(
 }
 
 /// Destructor for the error.
-cmdline::option_argument_value_error::~option_argument_value_error(void) throw()
+cmdline::option_argument_value_error::~option_argument_value_error(
+    void) noexcept
 {
 }
 
@@ -143,7 +144,7 @@ cmdline::unknown_option_error::unknown_option_error(
 }
 
 /// Destructor for the error.
-cmdline::unknown_option_error::~unknown_option_error(void) throw()
+cmdline::unknown_option_error::~unknown_option_error(void) noexcept
 {
 }
 
